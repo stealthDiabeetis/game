@@ -10974,6 +10974,72 @@
   }
 </style>
 
+<style id="skillset-preview-css">
+#bulkSkillsDialog .skillset-layout { display:flex; flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; }
+#bulkSkillsDialog .skillset-layout > #bulkSkillList { flex:1 1 auto; min-width:0; min-height:0; }
+#bulkSkillsDialog .skillset-frame { display:flex; flex-direction:column; flex:0 0 232px; min-width:0; min-height:0; background:var(--panel); border-right:1px solid var(--line); }
+#bulkSkillsDialog .skillset-heading { display:flex; align-items:center; gap:6px; padding:8px; border-bottom:1px solid var(--line); }
+#bulkSkillsDialog .skillset-heading button { white-space:nowrap; }
+#bulkSkillsDialog .skillset-heading .btn { flex:0 0 auto; }
+#bulkSkillsDialog .skillset-heading strong { flex:1; font-size:13px; }
+#bulkSkillsDialog .skillset-search { margin:8px; min-width:0; width:calc(100% - 16px); box-sizing:border-box; }
+#bulkSkillsDialog .skillset-controls { display:flex; align-items:center; justify-content:space-between; gap:4px; padding:0 8px 5px; color:var(--muted); font-size:11px; }
+#bulkSkillsDialog .skillset-options { overflow-y:auto; min-height:0; flex:1 1 auto; overscroll-behavior:contain; padding:0 4px 8px; }
+#bulkSkillsDialog .skillset-option { display:flex; align-items:center; width:100%; gap:7px; min-height:32px; padding:6px; color:var(--text); text-align:left; font:inherit; font-size:12px; background:transparent; border:1px solid transparent; border-radius:5px; cursor:pointer; }
+#bulkSkillsDialog .skillset-option:hover { background:var(--panel-2); }
+#bulkSkillsDialog .skillset-option[aria-pressed=true] { background:var(--panel-2); border-color:var(--line); font-weight:700; }
+#bulkSkillsDialog .skillset-option .skillset-mark { width:14px; height:14px; flex:0 0 14px; display:grid; place-items:center; border:1px solid var(--muted); border-radius:3px; font-size:11px; }
+#bulkSkillsDialog .skillset-option[aria-pressed=true] .skillset-mark { background:var(--text); color:var(--panel); }
+#bulkSkillsDialog .skillset-option .skillset-label { flex:1; }
+#bulkSkillsDialog .skillset-option .skillset-number { color:var(--muted); font-size:10px; }
+#bulkSkillsDialog .skillset-generalist-end { border-bottom:1px solid var(--line); margin:4px; }
+#bulkSkillsDialog .skillset-mobile-chips { display:none; }
+#bulkSkillsDialog .skillset-frame.is-collapsed { flex:0 0 46px; }
+#bulkSkillsDialog .skillset-frame.is-collapsed .skillset-heading { flex-direction:column; padding:7px 3px; border:0; }
+#bulkSkillsDialog .skillset-frame.is-collapsed .skillset-heading strong { font-size:11px; text-align:center; }
+#bulkSkillsDialog .skillset-frame.is-collapsed .skillset-search,
+#bulkSkillsDialog .skillset-frame.is-collapsed .skillset-controls,
+#bulkSkillsDialog .skillset-frame.is-collapsed .skillset-options { display:none; }
+@media screen and (min-width:641px) {
+ #bulkSkillsDialog.skillset-open { max-width:1352px; }
+}
+@media screen and (max-width:640px), screen and (max-height:520px) and (pointer:coarse) {
+ #bulkSkillsDialog .skillset-layout { flex-direction:column; }
+ #bulkSkillsDialog .skillset-frame, #bulkSkillsDialog .skillset-frame.is-collapsed { flex:0 0 auto; max-height:40%; border-right:0; border-bottom:1px solid var(--line); }
+ #bulkSkillsDialog .skillset-heading, #bulkSkillsDialog .skillset-frame.is-collapsed .skillset-heading { flex-direction:row; padding:5px 10px; border:0; }
+ #bulkSkillsDialog .skillset-heading strong, #bulkSkillsDialog .skillset-frame.is-collapsed .skillset-heading strong { font-size:12px; text-align:left; }
+ #bulkSkillsDialog .skillset-mobile-chips { display:flex; gap:5px; overflow-x:auto; padding:0 10px 5px; }
+ #bulkSkillsDialog .skillset-mobile-chips:empty { display:none; }
+ #bulkSkillsDialog .skillset-mobile-chips button { flex:0 0 auto; white-space:nowrap; }
+ #bulkSkillsDialog .skillset-search { font-size:16px; margin:3px 10px; width:calc(100% - 20px); }
+ #bulkSkillsDialog .skillset-option { min-height:40px; }
+ #bulkSkillsDialog .skillset-options { max-height:24vh; }
+}
+
+/* v818: Separate vertical scrolling from multicolumn layout. The inner
+   columns balance at their natural height; the outer pane alone scrolls. */
+#bulkSkillsDialog .skillset-layout > #bulkSkillList {
+  display:block; flex:1 1 auto; min-width:0; min-height:0;
+  overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain;
+  columns:auto; column-rule:0; background-image:none;
+  container-type:inline-size;
+}
+#bulkSkillsDialog #bulkSkillList.bulk-scroll-end { background-image:none; }
+#bulkSkillsDialog #bulkSkillColumns {
+  width:100%; min-width:0; height:auto; max-height:none;
+  column-count:1; column-gap:34px; column-rule:1px solid var(--line);
+  column-fill:balance; overflow-wrap:anywhere;
+}
+@container (min-width:440px) {
+  #bulkSkillsDialog #bulkSkillColumns { column-count:2; }
+}
+@container (min-width:810px) {
+  #bulkSkillsDialog #bulkSkillColumns { column-count:3; }
+}
+@media screen and (max-width:640px), screen and (max-height:520px) and (pointer:coarse) {
+  #bulkSkillsDialog #bulkSkillColumns { column-count:1; column-rule:0; }
+}
+</style>
 </head>
 <body>
 <div class="app-shell">
@@ -11246,7 +11312,7 @@
 </div>
 </section>
 </main>
-<div class="footer-note no-print">Character Sheet v816</div>
+<div class="footer-note no-print">Character Sheet v818</div>
 </div>
 <input accept="application/json,.json" hidden="" id="importFile" type="file"/>
 <input accept="image/*" hidden="" id="portraitFile" type="file"/>
@@ -11397,7 +11463,7 @@
 <span class="bulk-selection-count" id="bulkSelectionCount">0 selected</span>
 </div>
 </div>
-<div class="bulk-skill-list" id="bulkSkillList"></div>
+<div class="skillset-layout"><aside id="skillsetFrame" class="skillset-frame" aria-label="Skillset filters"><div class="skillset-heading"><strong id="skillsetHeading">Skillsets</strong><button type="button" class="btn small" id="skillsetCollapse" aria-controls="skillsetOptions" aria-expanded="true" aria-label="Collapse Skillsets">‹</button></div><div id="skillsetMobileChips" class="skillset-mobile-chips"></div><input type="search" id="skillsetSearch" class="skillset-search" placeholder="Find Skillset" aria-label="Find Skillset" autocomplete="off"><div class="skillset-controls"><span id="skillsetCount" aria-live="polite">0 selected</span><button type="button" class="btn small" id="skillsetClear">Clear</button></div><div class="skillset-options" id="skillsetOptions"></div></aside><div class="bulk-skill-list" id="bulkSkillList"></div></div>
 <div class="dialog-actions bulk-actions">
 <button class="btn" id="bulkClearSelection" type="button">Clear selection</button>
 <button class="btn" id="bulkCancel" type="button">Cancel</button>
@@ -24475,7 +24541,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
   function matchingSkillSuggestions(query) {
     const normalized = normalizeSkillSearchText(query);
     const selectableSuggestions = SKILL_SUGGESTIONS.filter(
-      item => !BULK_REQUIRED_CHILD_PARENTS.has(item.name)
+      item => !BULK_REQUIRED_CHILD_PARENTS.has(item.name) && skillsetAllows(item.name)
     );
     if (!normalized) return selectableSuggestions;
     return selectableSuggestions
@@ -25670,6 +25736,85 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     return finishNodes(nodes.filter(node => !node.parent));
   }
 
+
+  // Local v817 preview: Skillset filters. Never changes character data.
+  const SKILLSET_MATRIX = {"names":["History, (specific)","History, Ancient","History, Early Modern","History, Fine Art","History, Medieval","History, Military","History, Modern","History, Political","Knowledge, (specific)","Knowledge, American Cuisine","Knowledge, Antiques and Collectibles","Knowledge, Beanie Babies","Knowledge, Celebrity Gossip","Knowledge, Classic Film","Knowledge, Classic Literature","Knowledge, College Football","Knowledge, Conspiracy Theories","Knowledge, Cryptids","Knowledge, Fashion","Knowledge, Horror Movies","Knowledge, Internet Culture","Knowledge, Modern TV","Knowledge, Muscle Cars","Knowledge, Mythology and Folklore","Knowledge, Organized Crime","Knowledge, Poetry","Knowledge, Popular Movies","Knowledge, Popular Music","Knowledge, Professional Wrestling","Knowledge, Publishing Industry","Knowledge, Rock Music","Knowledge, Sports History and Fandom","Knowledge, Trains","Knowledge, UFO Lore","Knowledge, Video Games","Language, (specific)","Language, American Sign Language","Language, Arabic","Language, French","Language, German","Language, Japanese","Language, Klingon","Language, Latin","Language, Mandarin Chinese","Language, Russian","Language, Spanish","Law, (specific)","Law, Armed Conflict","Law, Aviation","Law, Construction","Law, Corporate","Law, Criminal","Law, Cultural Heritage","Law, Environmental","Law, Family","Law, Financial","Law, Hospitality","Law, Immigration","Law, Intellectual Property","Law, International","Law, Labor and Employment","Law, Maritime","Law, Tax","Law, Transportation","Mathematics","Philosophy, (specific)","Philosophy, Epistemology","Philosophy, Ethics","Philosophy, Logic","Philosophy, Metaphysics","Political Science","Religion, (specific)","Religion, Buddhism","Religion, Christianity","Religion, Hinduism","Religion, Islam","Religion, Judaism","Religion, Shinto","Religion, Sikhism","Religion, Taoism","3D Modeling","3D Printing","Animation","Art Conservation","Body Modification, (specific)","Body Modification, Branding","Body Modification, Piercing","Body Modification, Scarification","Body Modification, Subdermal Implants","Body Modification, Tattooing","Ceramics","CNC Crafting, (specific)","CNC Crafting, Laser Cutting","CNC Crafting, Plasma Cutting","CNC Crafting, Routing","Digital Art","Drawing","Leathercraft","Origami / Papercraft","Painting, Artistic","Photography","Sculpting, (specific)","Sculpting, Clay","Sculpting, Metal","Sculpting, Stone","Sculpting, Wood","Taxidermy","Textile Art, (specific)","Textile Art, Crochet","Textile Art, Embroidery","Textile Art, Knitting","Textile Art, Quilting","Textile Art, Sewing","Textile Art, Weaving","Writing, (specific)","Writing, Fiction","Writing, Journalism","Writing, Playwriting","Writing, Poetry","Writing, Screenwriting","Writing, Technical","Caving","Climbing, (specific)","Climbing, Ice","Climbing, Rock","Climbing, Tree","Climbing, Urban","Diving, Free","Diving, Scuba","Martial Art, (specific)","Martial Art, Arnis/Kali/Eskrima","Martial Art, Boxing","Martial Art, Brazilian Jiu-Jitsu","Martial Art, Folkstyle Wrestling","Martial Art, HEMA","Martial Art, Judo","Martial Art, Karate","Martial Art, Kendo","Martial Art, Muay Thai","Martial Art, Sumo","Martial Art, Taekwondo","Parachuting","Parkour","Sport, (specific)","Sport, Baseball","Sport, Basketball","Sport, Billiards","Sport, Cricket","Sport, Cycling, BMX","Sport, Cycling, Mountain","Sport, Cycling, Road","Sport, Football, American","Sport, Golf","Sport, Hockey, Field","Sport, Hockey, Ice","Sport, Rodeo","Sport, Rugby","Sport, Skateboarding","Sport, Skiing","Sport, Snowboarding","Sport, Soccer","Sport, Surfing","Sport, Tennis","Sport, Tumbling","Sport, Ultimate Frisbee","Sport, Volleyball","Swimming","Accounting","Appraise, (specific)","Appraise, Antique Furniture","Appraise, Automobiles","Appraise, Coins","Appraise, Fine Art","Appraise, Firearms","Appraise, Gems and Jewelry","Bureaucracy","Business Management, (specific)","Business Management, Construction","Business Management, Healthcare","Business Management, Hospitality","Business Management, Manufacturing","Business Management, Nonprofit","Business Management, Restaurant","Business Management, Retail","Business Management, Technology","Economics","Finance","Logistics","Marketing","Air Combat Maneuvering","Camouflage","CBRN (Chemical, Biological, Radiological, and Nuclear)","CQB (Close-Quarters Battle)","Enhanced Vision / NVG","Explosives, (specific)","Explosives, Disposal","Explosives, Large","Explosives, Small","Fire Support Coordination","Tactics, (specific)","Tactics, Air","Tactics, Evasion","Tactics, Large-Scale War","Tactics, Naval","Tactics, Psychological","Tactics, Small Unit","Tactics, Space","Tactics, Surveillance","Tactics, Unconventional Warfare","Weapon, (specific)","Weapon, Archery","Weapon, Blunt Weapons, One-Handed","Weapon, Blunt Weapons, Two-Handed","Weapon, Cannons, Aircraft","Weapon, Handguns, Revolvers","Weapon, Handguns, Semi-Automatic","Weapon, Knives, Combat","Weapon, Launchers, Shoulder-Fired","Weapon, Light Machine Guns","Weapon, Rifles, AK-Platform","Weapon, Rifles, AR-Platform","Weapon, Rifles, Bolt-Action","Weapon, Shotguns, Pump-Action","Weapon, Submachine Guns","Weapon, Swords","Conceal Item","Dark Web","Drugs, Illicit","Forgery, (specific)","Forgery, Checks","Forgery, Currency","Forgery, Diplomas","Forgery, Driver’s Licenses","Forgery, Paintings","Forgery, Passports","Forgery, Signatures","Money Laundering","Pickpocketing","Social Engineering","Tactics, Criminal","Butchering","Competitive Drinking","Competitive Eating","Cooking","Culinary Specialist, (specific)","Culinary Specialist, Bread Baking","Culinary Specialist, Brewing","Culinary Specialist, Cake Decorating","Culinary Specialist, Confectionery","Culinary Specialist, Frozen Desserts","Culinary Specialist, Garde Manger","Culinary Specialist, Sushi","Food Preservation","Mixology","Anesthesiology","Autopsy","Biomedical Science","Dentistry","Dermatology / Skincare","Herbalism","Medical, Emergency","Medical, General","Optometry","Pathology","Pharmacology/Toxicology","Psychology","Public Health","Surgery, (specific)","Surgery, Cardiothoracic","Surgery, General","Surgery, Neurological","Surgery, Orthopedic","Surgery, Plastic","Surgery, Trauma","Veterinary, (specific)","Veterinary, Common Pet","Veterinary, Exotic Pet","Veterinary, Livestock","Veterinary, Wildlife/Zoo","Childcare","Cleaning","Gaming, (specific)","Gaming, Board Games","Gaming, Card Games","Gaming, Fighting Video Games","Gaming, First-Person Shooter","Gaming, Racing","Gaming, Rhythm","Gaming, Strategy","Gaming, Tabletop Role-Playing","Gaming, Trading Card Games","Gaming, Video RPGs","Human Echolocation","Lip Reading","Meditation","Navigation, (specific)","Navigation, Air","Navigation, Orienteering","Navigation, Road","Navigation, Sea","Navigation, Space","Operate Vehicle, (specific)","Operate Vehicle, Agricultural Machinery","Operate Vehicle, Basic Road Vehicles","Operate Vehicle, Commercial Trucks","Operate Vehicle, Cruiser Motorcycles","Operate Vehicle, Earthmoving Equipment","Operate Vehicle, Helicopters","Operate Vehicle, High-Performance Cars","Operate Vehicle, Large Fixed-Wing Aircraft","Operate Vehicle, Large Ships","Operate Vehicle, Light Fixed-Wing Aircraft","Operate Vehicle, Mid-Size Watercraft","Operate Vehicle, Off-Road Vehicles","Operate Vehicle, Passenger Trains","Operate Vehicle, Small Watercraft","Operate Vehicle, Spacecraft, Crewed","Operate Vehicle, Sport Motorcycles","Operate Vehicle, UAVs","Ropework","Shorthand","Stress Inoculation, (specific)","Stress Inoculation, Animal Threats","Stress Inoculation, Combat","Stress Inoculation, Confined Spaces","Stress Inoculation, Crowds","Stress Inoculation, Darkness","Stress Inoculation, Deep Water","Stress Inoculation, Extreme Weather","Stress Inoculation, Fire","Stress Inoculation, Heights","Stress Inoculation, High-Speed Motion","Stress Inoculation, Isolation","Stress Inoculation, Loud Noises","Stress Inoculation, Medical Trauma","Stress Inoculation, Public Scrutiny","Systematic Memorization","Air Traffic Control","Architecture, (specific)","Architecture, Civic","Architecture, Commercial","Architecture, Healthcare","Architecture, High Security","Architecture, Historic Preservation","Architecture, Industrial","Architecture, Residential","Auctioneering","Beauty Care, (specific)","Beauty Care, Hairdressing","Beauty Care, Makeup","Carpentry","Electrical","Engineering, (specific)","Engineering, Chemical","Engineering, Civil","Engineering, Electrical","Engineering, Mechanical","Firefighting, Structural","Firefighting, Wildland","Glasswork","Gunsmith","HVAC","Interior Design","Jeweler","Landscaping","Librarianship","Locksmith","Masonry","Mechanic, Aerospace Propulsion","Mechanic, General","Mechanic, Heavy/Industrial","Mechanic, Precision","Metalworking, Blacksmith/Forming","Metalworking, Machining","Metalworking, Smelting","Metalworking, Welding/Joining","Mining","Mortuary Services","Painting, Professional","Pest Control","Plumbing","Printing, Professional","Rigging","Spacewalking (EVA)","Surveying","Teaching","Technical Rescue","Tool/Machine, Special (specific)","Urban Planning","Zero Gravity","Animal Handling, (specific)","Animal Handling, Birds of Prey","Animal Handling, Cats","Animal Handling, Cattle","Animal Handling, Dogs","Animal Handling, Horses","Animal Handling, Parrots","Animal Handling, Pigs","Animal Handling, Snakes","Animal Riding, (specific)","Animal Riding, Camels","Animal Riding, Elephants","Animal Riding, Horses","Conservation","Fishing, (specific)","Fishing, Deep Sea","Fishing, Fly","Fishing, Freshwater","Fishing, Ice","Fishing, Spear","Foraging","Horticulture / Agronomy","Hunting, (specific)","Hunting, Deer","Hunting, Elk","Hunting, Predators","Hunting, Small Game","Hunting, Turkey","Hunting, Upland Birds","Hunting, Waterfowl","Hunting, Wild Boar","Survival, Aquatic","Survival, Cold","Survival, Desert","Survival, Forest","Survival, Jungle","Survival, Space","Survival, Subterranean","Survival, Urban","Tracking, (specific)","Tracking, Black Bears","Tracking, Deer","Tracking, Elk","Tracking, Humans","Tracking, Mountain Lions","Tracking, Wolves","Trapping","Wildlife Observation, (specific)","Wildlife Observation, Birds","Wildlife Observation, Butterfly","Wildlife Observation, Reptiles and Amphibians","Wildlife Observation, Whale","Acting","Aerial Acrobatics","Cinematography","Comedy","Contortion","Dance, (specific)","Dance, Ballet","Dance, Breaking","Dance, Contemporary","Dance, Jazz","Dance, Rave Freestyle","Dance, Salsa","Dance, Tango","Dance, Tap","Dance, Waltz","Directing","DJing","Engineering, Audio","Film Editing","Instrument, (specific)","Instrument, Cello","Instrument, Drums","Instrument, Flute","Instrument, Guitar","Instrument, Piano","Instrument, Saxophone","Instrument, Trumpet","Instrument, Violin","Juggling","Magic Tricks","Miming","Music Theory","Puppetry","Singing / Vocal, (specific)","Singing / Vocal, Classical","Singing / Vocal, Country","Singing / Vocal, Freestyle Rap","Singing / Vocal, Gospel","Singing / Vocal, Jazz","Singing / Vocal, Musical Theatre","Singing / Vocal, Pop","Singing / Vocal, R&B/Soul","Singing / Vocal, Rock","Singing / Vocal, Sound Effects","Sound Design","Stage Visual Effects","Stunt Work","Wrestling, Performance","Archaeology","Astronomy","Botany","Cartography","Chemistry","Criminology","Cryptology","Data Science","Enigmatology","Forensics","Geography","Geology","Linguistics","Material Science","Meteorology","Metrology","Microbiology","Mycology","Paleontology","Physics, Classical","Physics, Quantum","Sociology","Zoology, Entomology","Zoology, Other Invertebrates","Zoology, Vertebrates","Computers, Artificial Intelligence","Computers, General Systems","Computers, Hardware","Computers, Networking","Electronics, (specific)","Electronics, Alternative Imaging","Electronics, Audio","Electronics, Communications","Electronics, Control Systems","Electronics, Medical","Electronics, Remote Sensing","Electronics, Repair","Electronics, Scientific","Electronics, Security","Electronics, Video","Hacking/Exploitation","Programming, Data/Scientific","Programming, Industrial","Programming, Software","Robotics"],"sets":{"Common":[8,12,20,21,26,27,31,35,36,45,96,100,112,143,144,145,146,147,149,150,151,152,156,157,158,159,160,162,165,166,175,243,258,260,279,280,281,282,283,284,285,286,287,288,289,298,303,349,392,394,407,411,447,461,475,482,484,516,517],"Jack of All Trades":[81,96,97,100,112,166,167,175,186,221,222,240,243,245,246,252,253,260,261,279,280,297,298,303,313,315,319,350,351,361,364,366,367,369,375,378,379,380,382,385,392,394,407,410,411,412,422,424,428,429,437,516,517,518,522,526],"Trivia Buff":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,33,34,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,336,490,491,492,494,499,500,501,502,504,505,506,507,508,509,510,511,512,513,514,516],"Eccentric Interests":[8,10,11,16,17,19,23,28,32,33,41,64,69,81,82,98,106,114,121,125,142,168,169,171,196,224,242,246,252,259,289,290,292,293,294,318,319,320,336,337,338,339,340,341,342,343,344,345,346,359,365,366,371,372,380,388,391,410,437,438,439,440,441,446,471,474,485,490,491,493,495,496,498,500,501,502,504,505,507,508,510,512,513,516,520,522,534],"Accountant / Money Launderer":[24,46,50,51,55,62,64,120,152,167,175,176,185,186,228,229,235,236,238,335,497,516,533],"Actor / Comedian":[12,13,18,20,21,114,117,119,188,265,325,335,336,349,442,445,447,448,450,451,455,456,472,474,475,476,480,481,482,484,485,488,511,516],"Animal Trainer":[260,265,274,275,276,277,278,321,322,385,390,391,392,393,394,395,396,397,398,399,400,401,402,437,514,516],"Archaeologist":[0,1,2,3,4,5,6,7,10,23,35,37,38,39,40,42,43,44,45,52,53,66,71,72,73,74,75,76,77,78,79,80,83,96,100,120,297,318,319,324,326,328,332,384,385,490,492,493,494,497,500,501,503,506,516,520,525],"Arms Dealer":[24,46,51,173,175,176,185,187,194,196,197,209,214,215,217,218,219,220,221,222,223,225,238,239,298,360,516],"Art Forger":[0,3,10,24,83,90,95,96,99,100,101,102,103,104,105,172,225,233,235,238,239,359,363,381,494,503,516],"Artist (Fine Art)":[0,3,10,58,65,80,83,90,91,92,93,94,95,96,98,99,100,101,102,103,104,105,172,359,372,373,375,516],"Astronaut":[44,64,81,128,166,206,260,261,296,300,316,321,324,326,327,330,331,332,336,352,355,356,368,383,385,386,389,421,422,423,424,425,426,491,497,500,501,504,509,516,517,518,522,523,525,526,527,533,534],"Author / Novelist":[0,1,2,3,4,5,6,7,13,14,23,25,29,58,65,66,67,68,69,95,96,114,115,116,117,118,119,120,188,265,335,365,385,444,460,500,511,516],"Bank Robber":[24,51,175,197,201,207,209,214,215,222,225,236,238,239,298,303,321,323,325,326,366],"Bartender":[56,176,179,241,243,246,253,280,325,333,335,470,516],"Body Modification Artist":[18,84,85,86,87,88,89,95,96,100,188,258,260,280,334,335,347,516],"Bodyguard / Bouncer":[24,51,129,131,132,135,192,201,207,209,211,215,238,260,265,298,303,308,321,323,325,326,333,335,495],"Bounty Hunter":[24,46,51,100,129,131,132,175,192,201,207,209,215,225,238,260,297,298,303,321,323,326,433,495,516],"Captain (Maritime)":[53,61,120,166,167,175,176,185,187,260,299,301,310,312,315,319,321,324,326,327,328,332,333,357,369,370,382,405,421,441,500,504,516,522,525],"Chef":[9,176,182,187,240,243,244,245,246,247,248,249,250,251,252,280,325,333,385,516],"Circus / Movement Performer":[142,163,224,319,322,329,330,335,349,385,390,394,395,402,442,443,446,447,448,449,450,451,453,454,455,456,463,470,471,472,474,475,481,488],"Clergy / Religious Leader":[0,1,2,4,6,23,35,36,37,38,42,45,60,65,66,67,68,69,71,72,73,74,75,76,77,78,79,114,167,175,176,181,265,279,294,325,335,336,385,461,465,466,479,511,516],"Commercial Fisherman":[53,61,127,166,187,240,252,260,280,299,310,312,315,319,321,324,326,327,328,332,333,369,370,375,382,387,403,404,405,407,421,422,500,504,522,525],"Con Artist":[10,24,51,120,175,185,201,207,225,228,229,231,232,235,236,238,239,265,321,442,516],"Conspiracy Theorist":[0,1,2,5,6,7,16,17,20,23,24,33,65,69,70,95,100,116,175,204,226,335,444,460,498,500,511,516],"Construction Worker":[81,306,319,321,328,330,333,350,351,361,364,367,369,370,372,375,378,380,382,384,387],"Convention / Faire Superfan":[4,17,18,19,20,21,23,26,34,41,80,81,95,96,97,98,99,100,101,109,112,115,134,209,211,216,224,241,243,246,253,281,282,283,284,285,286,287,288,289,290,291,325,348,349,350,363,372,402,442,444,445,447,460,461,470,471,474,475,488,498,516],"Corporate Executive":[7,31,34,49,50,53,55,56,58,59,60,62,63,65,70,152,167,175,176,177,178,179,180,181,182,183,184,185,186,187,188,265,335,516],"Counterfeiter":[10,24,51,95,96,171,225,228,229,230,231,232,234,235,236,238,239,363,381,503,505,516],"Crime Boss":[24,51,167,175,176,187,207,209,215,225,226,227,228,236,238,239,265,321,323,516],"Criminal Cleaner":[51,100,201,225,238,239,280,321,326,334,494,499,516],"Deep-Sea Diver":[100,127,128,166,260,299,312,319,321,324,326,327,332,351,369,370,375,382,384,387,421,504,519,525,526],"Demolition Specialist":[194,196,197,260,298,306,319,321,329,333,351,354,369,370,375,376,382,384,387,509],"Diplomat":[2,5,6,7,35,37,38,39,40,43,44,45,46,47,50,51,53,55,57,58,59,60,61,62,63,65,67,70,71,72,73,74,75,76,77,78,79,114,175,176,185,265,335,500,511,516],"Doomsday Prepper":[191,209,212,214,215,216,219,220,221,222,240,243,252,259,260,297,298,313,319,321,322,326,328,332,350,351,360,361,367,369,370,375,380,387,390,403,404,406,407,408,409,410,411,412,413,414,416,417,418,419,420,421,422,423,424,425,427,428,436,492,522],"Drone Pilot":[48,80,95,100,296,297,318,328,371,384,444,460,493,504,509,516,517,519,520,522,525,526,529,531,534],"Drug Dealer":[24,51,201,225,226,227,239,264,298,303,321,326,428,516],"Electrician":[49,175,260,319,321,324,326,330,351,355,361,369,382,387,509,516,517,519,522,523,526,528],"Engineer":[64,67,68,80,81,91,92,93,94,120,175,336,351,352,353,354,355,356,361,368,369,370,371,373,374,375,376,382,384,385,387,388,459,494,497,503,505,509,515,516,517,518,519,520,522,523,524,526,531,532,533,534],"Event Planner":[18,100,167,175,176,179,185,187,298,325,333,335,459,487,516],"Explosive Ordnance Disposal (EOD) Technician":[5,47,65,120,190,191,195,196,197,205,209,215,220,260,298,319,321,323,329,351,369,370,387,494,503,509,516,517,518,519,520,522,526,534],"Farmer / Rancher / Cowboy":[53,155,167,175,176,185,187,221,222,240,243,252,259,260,274,275,276,277,297,298,301,302,303,304,306,313,318,319,321,322,326,328,332,333,350,351,369,370,371,373,375,379,380,387,390,392,393,394,395,397,399,402,403,410,411,415,422,423,424,429,430,434,435,436,492,494,501,504,506,507,512,513,514,516,523,525,534],"Fashion Designer":[3,18,58,80,95,96,97,99,100,107,108,109,110,111,112,113,120,185,188,335,516],"Federal Agent":[5,6,7,24,35,37,38,39,40,43,44,45,46,51,53,55,57,58,59,62,63,70,100,129,131,132,135,167,175,190,192,201,207,209,215,220,222,225,228,238,260,265,303,321,323,325,326,331,433,495,496,497,499,500,516,522,525,530],"Film Director":[3,13,18,21,26,29,58,65,80,95,96,100,117,119,175,185,265,325,335,442,444,447,457,459,460,486,487,488,516,521,529],"Firefighter":[175,191,260,265,297,298,304,318,319,321,322,324,325,326,327,328,329,330,333,334,351,357,358,369,370,382,386,424,516,520,522,525],"Forensic Scientist / Technician":[24,46,51,80,100,120,175,255,256,263,264,334,492,494,495,496,497,499,501,503,505,506,509,512,516,527],"Funeral Director / Mortician":[46,54,56,65,67,71,72,73,74,75,76,77,78,79,102,114,167,175,179,265,280,303,334,348,349,377,385,411,466,494,506,516],"Hacker":[64,65,68,120,225,226,238,321,496,515,516,517,518,522,526,528,530,531,532,533],"Heavy Equipment Operator":[187,298,301,304,306,313,321,328,333,369,370,375,382,387],"Hitman":[51,129,190,192,201,207,209,214,215,216,221,225,228,238,239,264,298,303,321,323,326,333,433],"Hunter":[53,106,190,209,214,220,221,222,240,243,252,260,297,298,303,313,319,321,322,326,328,332,333,360,390,394,403,410,412,413,414,415,416,417,418,419,420,422,423,424,429,430,431,432,434,435,436,437,438,440,493,516],"Intelligence Analyst":[0,5,6,7,24,35,37,38,39,40,43,44,45,65,68,70,120,185,207,265,365,495,496,497,500,511,515,516,531,533],"Intelligence Officer (Spy)":[5,6,7,24,35,36,37,38,39,40,43,44,45,59,65,70,100,129,131,132,175,190,192,201,204,207,209,215,220,225,228,232,234,235,238,265,293,303,320,321,323,325,326,332,336,442,496,500,511,516,522],"Investigative Journalist":[6,7,20,24,29,35,37,38,39,40,43,44,45,46,50,51,53,55,57,58,59,60,62,67,70,95,100,116,167,175,265,320,325,326,328,335,365,460,495,497,500,516],"IT Specialist":[34,68,120,175,336,351,385,515,516,517,518,519,521,522,526,528,530,531,532,533,534],"Lawyer":[7,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,65,67,68,70,114,152,167,175,176,185,265,335,336,385,511,516],"Locksmith / Security Tech":[197,342,351,366,371,373,387,505,516,518,523,526,528,529],"Magician":[95,96,117,188,225,237,238,265,321,324,325,335,336,366,371,442,444,445,460,470,471,472,487,498,511,516],"Mechanic":[22,170,301,303,333,351,355,356,361,368,369,370,371,372,373,375,382,387,505,509,516,517,519,521,523,525,526,528,529,534],"Model":[18,95,100,188,258,325,335,347,348,349,442,447,516],"Motorcycle Gang Member":[24,30,51,146,211,214,215,216,220,221,222,223,225,227,236,239,241,283,298,301,305,317,321,328,331,333,369,375],"Musician":[27,30,58,114,118,188,325,333,335,336,385,442,444,447,458,459,460,461,462,463,464,465,466,467,468,469,473,475,476,477,478,479,480,481,482,483,484,485,486,516,521],"Nurse":[35,36,45,67,120,175,178,254,256,260,261,264,265,266,269,279,321,334,385,511,516,524],"Paramedic":[175,191,256,260,261,264,265,266,298,303,321,325,326,328,329,333,334,516,522,524],"Paranormal Investigator":[0,2,6,17,19,23,33,65,69,71,95,100,265,297,326,332,444,460,511,516,517,518,519,520,521,522,525,526,528,529],"Park Ranger":[0,51,53,100,175,207,209,211,215,220,222,259,260,297,298,303,313,319,321,322,326,328,329,332,358,384,385,390,391,394,395,398,403,410,421,422,423,424,425,427,429,430,431,432,433,434,435,437,438,439,440,441,492,493,495,504,512,514,516,525],"Photographer":[18,29,31,58,95,96,99,100,127,128,176,188,318,322,325,327,328,332,444,460,509,516,517,520,525,529],"Physician / Surgeon":[65,67,120,152,175,178,254,255,256,258,260,261,263,264,265,266,267,268,269,270,271,272,273,279,280,334,336,385,494,497,506,516,524],"Pilot":[48,187,189,200,213,215,220,260,296,301,307,309,311,321,324,326,328,330,331,332,500,504,509,516,522],"Pirate (Modern)":[24,51,166,190,192,201,203,205,208,209,211,212,215,216,217,218,219,225,236,238,239,260,299,312,315,319,321,323,324,326,327,328,331,332,333,369,382,405,421,504],"Police Officer":[24,35,36,45,51,63,100,120,129,131,132,135,175,190,192,205,207,209,211,214,215,220,221,222,223,225,238,239,260,265,298,303,321,322,323,325,326,329,331,333,334,335,495,499,511,516,522,525],"Politician":[6,7,46,49,50,51,53,55,57,58,59,60,62,63,65,70,114,175,185,188,265,325,335,388,511,516],"Private Investigator":[24,46,51,54,100,167,175,176,201,207,225,228,238,265,298,318,321,326,332,433,495,499,511,516,525],"Professional Athlete":[31,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,325,335,385,516],"Professional Fighter":[31,129,130,131,132,133,134,135,136,137,138,139,140,143,211,212,216,224,265,321,323,325,335,385,516],"Professional Thief / Burglar":[10,24,51,126,142,168,201,207,225,228,237,238,239,319,321,326,366,371,516,517,518,528],"Professional Wrestler":[20,28,31,129,131,132,133,135,138,143,163,188,265,325,335,442,445,447,487,488,489,516],"Psychologist":[65,67,120,175,176,178,256,265,266,294,334,335,385,495,497,511,516],"Publicist / PR Specialist":[6,7,18,20,29,31,34,46,50,58,70,95,96,100,114,116,175,176,188,265,325,335,444,460,511,516],"Race Car Driver":[22,31,143,298,303,308,331,333,335,351,369,370,371,509,516,517,519,526],"Salesperson":[10,18,100,120,152,167,168,169,170,171,172,174,175,176,183,185,187,188,265,335,346,516],"Scientist":[6,64,65,66,67,68,100,120,256,297,332,336,352,353,355,356,384,385,490,491,492,493,494,496,497,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,520,525,526,527,531,533,534],"Search and Rescue Specialist":[121,122,123,124,125,126,127,128,166,260,265,295,296,297,298,299,307,311,312,313,315,318,319,321,322,324,326,327,328,329,330,332,334,382,384,386,394,403,410,421,422,423,424,425,427,428,429,433,493,504,509,516,520,522,525],"Smuggler":[24,51,166,175,185,187,201,207,225,228,236,238,239,296,298,299,304,307,311,312,319,321,326,327,328,332,369,504,516,522],"Social Media Influencer":[18,20,21,26,27,34,82,95,96,100,119,176,188,281,284,285,286,287,288,289,325,335,442,444,447,452,460,516],"Software Developer":[34,64,67,68,82,120,175,281,284,285,286,287,288,289,352,385,497,515,516,517,518,530,531,532,533,534],"Soldier / Marine (Infantry)":[5,24,47,65,100,129,131,132,190,192,193,198,199,201,202,205,207,208,209,212,215,216,217,218,219,220,221,222,223,260,297,298,303,313,319,321,323,325,326,328,332,333,360,384,410,421,422,423,424,425,427,428,429,522],"Special Operator":[5,6,7,35,37,38,43,44,45,47,65,70,100,127,128,129,131,132,133,135,138,141,166,190,192,193,195,197,198,199,201,204,205,207,208,209,215,216,217,218,219,220,221,222,223,225,238,260,265,295,296,297,298,299,303,312,313,318,319,321,322,323,324,326,327,328,330,332,333,336,360,385,394,421,422,423,424,425,427,428,433,493,495,496,500,504,516,520,522,525,530],"Storm Chaser":[95,100,260,297,298,303,313,319,321,326,328,332,333,369,384,444,460,497,504,509,516,517,518,520,521,522,525,526,529,533],"Stunt Performer":[119,122,123,124,125,126,127,128,129,131,132,133,135,136,138,140,141,142,143,148,157,158,159,161,163,166,260,297,303,305,308,313,315,317,319,321,327,329,330,331,333,400,402,442,443,447,449,450,487,488],"Treasure Hunter":[0,1,2,3,4,5,6,7,10,23,51,52,53,83,100,127,128,166,168,169,171,172,174,225,238,260,297,299,312,319,326,327,328,332,369,376,384,403,410,421,422,423,424,425,490,493,500,504,516,520,525],"Truck Driver":[63,167,175,176,187,298,303,304,321,326,328,332,369,370,382,387,516,522],"Urban Explorer":[0,51,95,100,121,126,142,201,225,238,260,297,319,321,322,324,326,330,338,339,340,341,342,343,344,345,384,428,444,460,490,493,516,525],"Veterinarian":[67,120,175,176,178,185,254,256,257,260,263,264,265,266,269,274,275,276,277,278,322,334,385,390,391,392,393,394,395,396,397,398,492,494,497,506,514,516,524],"Wall Street Trader":[55,62,64,70,152,167,185,186,265,497,515,516,518,531,533],"Wilderness Guide / Expedition Leader":[23,53,100,121,122,123,124,125,166,176,243,252,259,260,265,297,298,299,315,319,321,322,326,327,328,330,332,384,385,395,403,404,405,406,407,408,409,410,412,413,414,415,416,417,418,419,420,421,422,423,424,425,427,429,430,431,432,433,434,435,438,439,440,441,493,500,504,516]}};
+  const skillsetActive = new Set();
+  const skillsetNormal = name => normalizeSkillSearchText(name).replace(/\s+/g,' ');
+  const skillsetNames = SKILLSET_MATRIX.names.map(skillsetNormal);
+  const skillsetAvailable = new Set(SKILL_SUGGESTIONS.filter(item => !BULK_REQUIRED_CHILD_PARENTS.has(item.name) && !isGenericOtherBulkSkill(item.name)).map(item => skillsetNormal(item.name)));
+  const skillsetOrder = ['Common','Jack of All Trades','Trivia Buff',...Object.keys(SKILLSET_MATRIX.sets).filter(n => !['Common','Jack of All Trades','Trivia Buff'].includes(n)).sort((a,b)=>a.localeCompare(b))];
+  const skillsetMappings = new Map(skillsetOrder.map(name => [name,new Set(SKILLSET_MATRIX.sets[name].map(i=>skillsetNames[i]).filter(n=>skillsetAvailable.has(n)))]));
+  let skillsetUnion = new Set();
+  const skillsetNarrowScreen = () => window.matchMedia('(max-width:640px), (max-height:520px) and (pointer:coarse)').matches;
+  let skillsetCollapsed = skillsetNarrowScreen();
+  function skillsetAllows(name) { return !skillsetActive.size || skillsetUnion.has(skillsetNormal(name)); }
+  function skillsetPruneTree(nodes) {
+    if (!skillsetActive.size) return nodes;
+    return nodes.flatMap(node => {
+      const children = skillsetPruneTree(node.children);
+      return children.length || (!node.parentOnly && skillsetAllows(node.value)) ? [{...node,children}] : [];
+    });
+  }
+  function skillsetUpdateFrame() {
+    const frame = document.getElementById('skillsetFrame');
+    const narrow = skillsetNarrowScreen();
+    frame.classList.toggle('is-collapsed',skillsetCollapsed);
+    document.getElementById('bulkSkillsDialog').classList.toggle('skillset-open',!skillsetCollapsed && !narrow);
+    const button = document.getElementById('skillsetCollapse');
+    button.textContent = narrow ? (skillsetCollapsed?'＋':'−') : (skillsetCollapsed?'›':'‹');
+    button.setAttribute('aria-expanded',String(!skillsetCollapsed));
+    button.setAttribute('aria-label', (skillsetCollapsed?'Expand':'Collapse')+' Skillsets ('+skillsetActive.size+' active)');
+    document.getElementById('skillsetHeading').textContent = skillsetCollapsed&&!narrow ? ('Filters '+skillsetActive.size) : ('Skillsets'+(skillsetActive.size?' ('+skillsetActive.size+')':''));
+    document.getElementById('skillsetCount').textContent = skillsetActive.size ? skillsetUnion.size+' matching skills' : 'All skills';
+    document.getElementById('skillsetClear').disabled = !skillsetActive.size;
+  }
+  function skillsetRefreshRows() {
+    const list = document.getElementById('skillsetOptions');
+    const query = skillsetNormal(document.getElementById('skillsetSearch').value);
+    const previousScroll = list.scrollTop;
+    list.replaceChildren();
+    const makeButton = (name,chip=false) => {
+      const b = document.createElement('button'); b.type='button'; b.className=chip?'btn small':'skillset-option';
+      b.setAttribute('aria-pressed', String(skillsetActive.has(name)));
+      if(chip) { b.textContent=name+' ×'; b.setAttribute('aria-label','Remove '+name+' filter'); }
+      else {
+        const mark=document.createElement('span');mark.className='skillset-mark';mark.textContent=skillsetActive.has(name)?'✓':'';mark.setAttribute('aria-hidden','true');
+        const label=document.createElement('span');label.className='skillset-label';label.textContent=name;
+        const count=document.createElement('span');count.className='skillset-number';count.textContent=skillsetMappings.get(name).size;
+        b.append(mark,label,count);
+      }
+      b.addEventListener('click',()=>skillsetToggle(name));return b;
+    };
+    for(const name of skillsetOrder) if(!query || skillsetNormal(name).includes(query)) {
+      list.append(makeButton(name));
+      if(name==='Trivia Buff' && !query){const line=document.createElement('div');line.className='skillset-generalist-end';list.append(line);}
+    }
+    if(!list.childElementCount){const msg=document.createElement('p');msg.textContent='No matching Skillsets.';list.append(msg);}
+    list.scrollTop=previousScroll;
+    document.getElementById('skillsetMobileChips').replaceChildren(...[...skillsetActive].map(n=>makeButton(n,true)));
+    skillsetUpdateFrame();
+  }
+  function skillsetApply() {
+    skillsetUnion = new Set([...skillsetActive].flatMap(name=>[...skillsetMappings.get(name)]));
+    const list=document.getElementById('bulkSkillList');
+    const oldScroll=list.scrollTop;
+    skillsetRefreshRows();
+    renderBulkSkills();
+    list.scrollTop=oldScroll;
+  }
+  function skillsetToggle(name) {
+    if(skillsetActive.has(name)) skillsetActive.delete(name); else skillsetActive.add(name);
+    skillsetApply();
+  }
+  function initializeSkillsetFrame() {
+    document.getElementById('skillsetSearch').addEventListener('input',skillsetRefreshRows);
+    document.getElementById('skillsetClear').addEventListener('click',()=>{skillsetActive.clear();skillsetApply();});
+    document.getElementById('skillsetCollapse').addEventListener('click',()=>{skillsetCollapsed=!skillsetCollapsed;skillsetUpdateFrame();requestAnimationFrame(updateBulkDividerEndState);});
+    window.addEventListener('resize',skillsetUpdateFrame);
+    skillsetRefreshRows();
+  }
+
   function filterBulkTree(nodes, query, showAll=false) {
     return nodes.map(node => {
       const ownMatch = !query || showAll ||
@@ -25721,14 +25866,14 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     const groups = BULK_SKILL_CATEGORIES.map(group => {
       const categoryMatches = group.category.toLowerCase().includes(query);
       const visibleSkills = group.skills.filter(skill => !isGenericOtherBulkSkill(skill));
-      const tree = filterBulkTree(buildBulkSkillTree(visibleSkills), query, categoryMatches);
+      const tree = filterBulkTree(skillsetPruneTree(buildBulkSkillTree(visibleSkills)), query, categoryMatches);
       if (!tree.length) return '';
       return `<section class="bulk-category">
         <h3>${esc(group.category)}</h3>
         <div class="bulk-tree">${tree.map(node => renderBulkTreeNode(node, query)).join('')}</div>
       </section>`;
     }).join('');
-    list.innerHTML = groups || `<div class="bulk-no-results">No skills match that search.</div>`;
+    list.innerHTML = `<div id="bulkSkillColumns">${groups || `<div class="bulk-no-results">No skills match that search.</div>`}</div>`;
     list.querySelectorAll('[data-bulk-skill]').forEach(button => {
       button.addEventListener('click', () => {
         const name = button.dataset.bulkSkill;
@@ -34846,6 +34991,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
   document.getElementById('bulkGearCancelDiscard')?.addEventListener('click', () => { document.getElementById('bulkGearCancelConfirmDialog')?.close(); bulkGearDialog.close(); });
 
   const bulkSkillsDialog = document.getElementById('bulkSkillsDialog');
+  initializeSkillsetFrame();
   document.getElementById('bulkAddSkillsBtn').addEventListener('click', openBulkSkills);
   document.getElementById('bulkSkillSearch').addEventListener('input', renderBulkSkills);
   document.getElementById('bulkSkillList').addEventListener('scroll', updateBulkDividerEndState, {passive:true});
