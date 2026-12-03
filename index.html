@@ -11055,13 +11055,16 @@
   }
   #bulkSkillsDialog .skillset-frame .skillset-heading { padding:2px 10px; flex:0 0 auto; }
   #bulkSkillsDialog .skillset-heading .btn { min-height:25px; padding:2px 8px; }
-  #bulkSkillsDialog .skillset-search {
-    flex:0 0 26px; height:26px; min-height:26px; max-height:26px;
-    width:min(116px,32%); align-self:flex-start; font-size:11px;
-    margin:2px 10px 4px; padding:3px 6px; border-radius:5px;
+  /* v820: inline search on the expanded phone skillset heading. */
+  #bulkSkillsDialog .skillset-frame:not(.is-collapsed) .skillset-heading strong { flex:0 0 auto; }
+  #bulkSkillsDialog .skillset-heading .skillset-search {
+    flex:0 1 209px; height:26px; min-height:26px; max-height:26px;
+    width:min(209px,58%); max-width:58%; align-self:center; font-size:11px;
+    margin:0; padding:3px 6px; border-radius:5px;
   }
+  #bulkSkillsDialog .skillset-heading .btn { margin-left:auto; }
   /* Preserve the existing iOS no-auto-zoom convention while editing. */
-  #bulkSkillsDialog .skillset-search:focus { font-size:16px; }
+  #bulkSkillsDialog .skillset-heading .skillset-search:focus { font-size:16px; }
   #bulkSkillsDialog .skillset-controls { display:none; }
   #bulkSkillsDialog .skillset-options { max-height:none; min-height:0; padding:0 4px 3px; }
   #bulkSkillsDialog .skillset-option { min-height:26px; padding:3px 6px; gap:5px; font-size:10px; line-height:1.25; }
@@ -11356,7 +11359,7 @@
 </div>
 </section>
 </main>
-<div class="footer-note no-print">Character Sheet v819</div>
+<div class="footer-note no-print">Character Sheet v820</div>
 </div>
 <input accept="application/json,.json" hidden="" id="importFile" type="file"/>
 <input accept="image/*" hidden="" id="portraitFile" type="file"/>
@@ -25788,7 +25791,8 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
   const skillsetNormal = name => normalizeSkillSearchText(name).replace(/\s+/g,' ');
   const skillsetNames = SKILLSET_MATRIX.names.map(skillsetNormal);
   const skillsetAvailable = new Set(SKILL_SUGGESTIONS.filter(item => !BULK_REQUIRED_CHILD_PARENTS.has(item.name) && !isGenericOtherBulkSkill(item.name)).map(item => skillsetNormal(item.name)));
-  const skillsetOrder = ['Common','Jack of All Trades','Trivia Buff',...Object.keys(SKILLSET_MATRIX.sets).filter(n => !['Common','Jack of All Trades','Trivia Buff'].includes(n)).sort((a,b)=>a.localeCompare(b))];
+  const skillsetGeneralists = ['Common','Jack of All Trades','Trivia Buff','Eccentric Interests'];
+  const skillsetOrder = [...skillsetGeneralists,...Object.keys(SKILLSET_MATRIX.sets).filter(n => !skillsetGeneralists.includes(n)).sort((a,b)=>a.localeCompare(b))];
   const skillsetMappings = new Map(skillsetOrder.map(name => [name,new Set(SKILLSET_MATRIX.sets[name].map(i=>skillsetNames[i]).filter(n=>skillsetAvailable.has(n)))]));
   let skillsetUnion = new Set();
   const skillsetNarrowScreen = () => window.matchMedia('(max-width:640px), (max-height:520px) and (pointer:coarse)').matches;
@@ -25807,6 +25811,13 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     frame.classList.toggle('is-collapsed',skillsetCollapsed);
     document.getElementById('bulkSkillsDialog').classList.toggle('skillset-open',!skillsetCollapsed && !narrow);
     const button = document.getElementById('skillsetCollapse');
+    const search = document.getElementById('skillsetSearch');
+    // Move the same input, preserving its query and listener across layouts.
+    if (narrow && search.parentElement !== button.parentElement) {
+      button.before(search);
+    } else if (!narrow && search.parentElement !== frame) {
+      document.getElementById('skillsetMobileChips').after(search);
+    }
     button.textContent = narrow ? (skillsetCollapsed?'＋':'−') : (skillsetCollapsed?'›':'‹');
     button.setAttribute('aria-expanded',String(!skillsetCollapsed));
     button.setAttribute('aria-label', (skillsetCollapsed?'Expand':'Collapse')+' Skillsets ('+skillsetActive.size+' active)');
@@ -25833,7 +25844,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     };
     for(const name of skillsetOrder) if(!query || skillsetNormal(name).includes(query)) {
       list.append(makeButton(name));
-      if(name==='Trivia Buff' && !query){const line=document.createElement('div');line.className='skillset-generalist-end';list.append(line);}
+      if(name===skillsetGeneralists[skillsetGeneralists.length-1] && !query){const line=document.createElement('div');line.className='skillset-generalist-end';list.append(line);}
     }
     if(!list.childElementCount){const msg=document.createElement('p');msg.textContent='No matching Skillsets.';list.append(msg);}
     list.scrollTop=previousScroll;
