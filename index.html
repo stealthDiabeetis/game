@@ -11039,6 +11039,50 @@
 @media screen and (max-width:640px), screen and (max-height:520px) and (pointer:coarse) {
   #bulkSkillsDialog #bulkSkillColumns { column-count:1; column-rule:0; }
 }
+/* v819: compact phone filters and resizable horizontal split. Desktop
+   retains the v818 skill columns and gains a toolbar clear button. */
+#bulkSkillsDialog #bulkClearSelection,
+#bulkSkillsDialog .skillset-resize-handle { display:none; }
+#bulkSkillsDialog .bulk-actions { display:flex; justify-content:flex-end; }
+@media screen and (max-width:640px), screen and (max-height:520px) and (pointer:coarse) {
+  #bulkSkillsDialog #bulkClearSkillsDesktop { display:none; }
+  #bulkSkillsDialog #bulkClearSelection { display:inline-flex; align-items:center; justify-content:center; }
+  #bulkSkillsDialog .bulk-actions { display:grid; }
+  #bulkSkillsDialog .dialog-inner { height:calc(100dvh - 20px); max-height:calc(100dvh - 20px); }
+  #bulkSkillsDialog .skillset-frame:not(.is-collapsed) {
+    flex:0 0 var(--skillset-pane-height,44%); max-height:calc(100% - 84px);
+    min-height:0; border-bottom:0; overflow:hidden;
+  }
+  #bulkSkillsDialog .skillset-frame .skillset-heading { padding:2px 10px; flex:0 0 auto; }
+  #bulkSkillsDialog .skillset-heading .btn { min-height:25px; padding:2px 8px; }
+  #bulkSkillsDialog .skillset-search {
+    flex:0 0 26px; height:26px; min-height:26px; max-height:26px;
+    width:min(116px,32%); align-self:flex-start; font-size:11px;
+    margin:2px 10px 4px; padding:3px 6px; border-radius:5px;
+  }
+  /* Preserve the existing iOS no-auto-zoom convention while editing. */
+  #bulkSkillsDialog .skillset-search:focus { font-size:16px; }
+  #bulkSkillsDialog .skillset-controls { display:none; }
+  #bulkSkillsDialog .skillset-options { max-height:none; min-height:0; padding:0 4px 3px; }
+  #bulkSkillsDialog .skillset-option { min-height:26px; padding:3px 6px; gap:5px; font-size:10px; line-height:1.25; }
+  #bulkSkillsDialog .skillset-option .skillset-mark { width:12px; height:12px; flex-basis:12px; font-size:9px; }
+  #bulkSkillsDialog .skillset-option .skillset-number { font-size:9px; }
+  #bulkSkillsDialog .skillset-mobile-chips { flex:0 0 auto; gap:3px; padding:0 10px 2px; }
+  #bulkSkillsDialog .skillset-mobile-chips button { min-height:22px; padding:2px 5px; font-size:10px; }
+  #bulkSkillsDialog .skillset-resize-handle {
+    display:flex; position:relative; flex:0 0 14px; align-items:center; justify-content:center;
+    touch-action:none; user-select:none; cursor:row-resize; background:var(--panel);
+  }
+  #bulkSkillsDialog .skillset-resize-handle::before {
+    content:""; position:absolute; left:0; right:0; top:50%; border-top:1px solid var(--line);
+  }
+  #bulkSkillsDialog .skillset-resize-handle::after {
+    content:""; position:relative; width:38px; height:5px; border-radius:4px; background:var(--strong-line);
+    box-shadow:0 0 0 3px var(--panel);
+  }
+  #bulkSkillsDialog .skillset-resize-handle:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  #bulkSkillsDialog .skillset-frame.is-collapsed + .skillset-resize-handle { display:none; }
+}
 </style>
 </head>
 <body>
@@ -11312,7 +11356,7 @@
 </div>
 </section>
 </main>
-<div class="footer-note no-print">Character Sheet v818</div>
+<div class="footer-note no-print">Character Sheet v819</div>
 </div>
 <input accept="application/json,.json" hidden="" id="importFile" type="file"/>
 <input accept="image/*" hidden="" id="portraitFile" type="file"/>
@@ -11459,13 +11503,14 @@
 <div class="bulk-search-actions">
 <div class="bulk-tree-controls" aria-label="Bulk skill subgroup controls">
 <button class="btn small" id="bulkToggleAll" type="button">+ Expand all</button>
+<button class="btn small" id="bulkClearSkillsDesktop" type="button" aria-label="Clear selected skills">Clear</button>
 </div>
 <span class="bulk-selection-count" id="bulkSelectionCount">0 selected</span>
 </div>
 </div>
-<div class="skillset-layout"><aside id="skillsetFrame" class="skillset-frame" aria-label="Skillset filters"><div class="skillset-heading"><strong id="skillsetHeading">Skillsets</strong><button type="button" class="btn small" id="skillsetCollapse" aria-controls="skillsetOptions" aria-expanded="true" aria-label="Collapse Skillsets">‹</button></div><div id="skillsetMobileChips" class="skillset-mobile-chips"></div><input type="search" id="skillsetSearch" class="skillset-search" placeholder="Find Skillset" aria-label="Find Skillset" autocomplete="off"><div class="skillset-controls"><span id="skillsetCount" aria-live="polite">0 selected</span><button type="button" class="btn small" id="skillsetClear">Clear</button></div><div class="skillset-options" id="skillsetOptions"></div></aside><div class="bulk-skill-list" id="bulkSkillList"></div></div>
+<div class="skillset-layout"><aside id="skillsetFrame" class="skillset-frame" aria-label="Skillset filters"><div class="skillset-heading"><strong id="skillsetHeading">Skillsets</strong><button type="button" class="btn small" id="skillsetCollapse" aria-controls="skillsetOptions" aria-expanded="true" aria-label="Collapse Skillsets">‹</button></div><div id="skillsetMobileChips" class="skillset-mobile-chips"></div><input type="search" id="skillsetSearch" class="skillset-search" placeholder="Find Skillset" aria-label="Find Skillset" autocomplete="off"><div class="skillset-controls"><span id="skillsetCount" aria-live="polite">0 selected</span><button type="button" class="btn small" id="skillsetClear">Clear</button></div><div class="skillset-options" id="skillsetOptions"></div></aside><div id="skillsetResizeHandle" class="skillset-resize-handle" role="separator" aria-label="Resize Skillsets and Skills panels" aria-orientation="horizontal" aria-controls="skillsetFrame bulkSkillList" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" tabindex="0"></div><div class="bulk-skill-list" id="bulkSkillList"></div></div>
 <div class="dialog-actions bulk-actions">
-<button class="btn" id="bulkClearSelection" type="button">Clear selection</button>
+<button class="btn" id="bulkClearSelection" type="button" aria-label="Clear selected skills and skillset filters">Clear all</button>
 <button class="btn" id="bulkCancel" type="button">Cancel</button>
 <button class="btn primary" disabled="" id="bulkAddSelected" type="button">Add selected</button>
 </div>
@@ -25812,7 +25857,52 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     document.getElementById('skillsetClear').addEventListener('click',()=>{skillsetActive.clear();skillsetApply();});
     document.getElementById('skillsetCollapse').addEventListener('click',()=>{skillsetCollapsed=!skillsetCollapsed;skillsetUpdateFrame();requestAnimationFrame(updateBulkDividerEndState);});
     window.addEventListener('resize',skillsetUpdateFrame);
+    initializeSkillsetResize();
     skillsetRefreshRows();
+  }
+
+  function initializeSkillsetResize() {
+    const handle = document.getElementById('skillsetResizeHandle');
+    const frame = document.getElementById('skillsetFrame');
+    const layout = frame.parentElement;
+    let drag = null;
+    function setPaneHeight(px) {
+      if (!skillsetNarrowScreen() || skillsetCollapsed || !layout.clientHeight) return;
+      const total = layout.clientHeight;
+      const max = Math.max(0,total - 84);
+      const min = Math.min(92,max);
+      const height = Math.max(min,Math.min(max,px));
+      const percent = height / total * 100;
+      layout.style.setProperty('--skillset-pane-height',percent+'%');
+      handle.setAttribute('aria-valuenow',String(Math.round(percent)));
+      updateBulkDividerEndState();
+    }
+    handle.addEventListener('pointerdown',event=>{
+      if (!event.isPrimary || event.button !== 0 || skillsetCollapsed) return;
+      event.preventDefault();
+      drag = {id:event.pointerId,y:event.clientY,height:frame.getBoundingClientRect().height};
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove',event=>{
+      if (!drag || drag.id!==event.pointerId) return;
+      setPaneHeight(drag.height+event.clientY-drag.y);
+    });
+    const endDrag = event=>{if(drag && drag.id===event.pointerId) drag=null;};
+    handle.addEventListener('pointerup',endDrag);
+    handle.addEventListener('pointercancel',endDrag);
+    handle.addEventListener('lostpointercapture',endDrag);
+    handle.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowUp' && event.key!=='ArrowDown' && event.key!=='Home' && event.key!=='End') return;
+      event.preventDefault();
+      const h=frame.getBoundingClientRect().height;
+      setPaneHeight(event.key==='Home'?0:event.key==='End'?layout.clientHeight:h+(event.key==='ArrowUp'?-24:24));
+    });
+    const refreshAria = ()=>{
+      if(skillsetNarrowScreen() && !skillsetCollapsed && layout.clientHeight)
+        handle.setAttribute('aria-valuenow',String(Math.round(frame.getBoundingClientRect().height/layout.clientHeight*100)));
+    };
+    if(typeof ResizeObserver!=='undefined') new ResizeObserver(refreshAria).observe(frame);
+    window.addEventListener('resize',refreshAria);
   }
 
   function filterBulkTree(nodes, query, showAll=false) {
@@ -34999,7 +35089,8 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
   document.getElementById('bulkToggleAll').addEventListener('click', toggleAllBulkGroups);
   document.getElementById('bulkClose').addEventListener('click', () => bulkSkillsDialog.close());
   document.getElementById('bulkCancel').addEventListener('click', () => bulkSkillsDialog.close());
-  document.getElementById('bulkClearSelection').addEventListener('click', () => { bulkSelectedSkills.clear(); renderBulkSkills(); });
+  document.getElementById('bulkClearSkillsDesktop').addEventListener('click', () => { bulkSelectedSkills.clear(); renderBulkSkills(); });
+  document.getElementById('bulkClearSelection').addEventListener('click', () => { bulkSelectedSkills.clear(); skillsetActive.clear(); skillsetApply(); });
   document.getElementById('bulkAddSelected').addEventListener('click', addSelectedBulkSkills);
 
   document.getElementById('modeToggle').addEventListener('click', () => {
