@@ -11055,7 +11055,8 @@
   }
   #bulkSkillsDialog .skillset-frame .skillset-heading { padding:2px 10px; flex:0 0 auto; }
   #bulkSkillsDialog .skillset-heading .btn { min-height:25px; padding:2px 8px; }
-  /* v820: inline search on the expanded phone skillset heading. */
+  /* v821: evenly space the inline search on the expanded phone skillset heading. */
+  #bulkSkillsDialog .skillset-frame:not(.is-collapsed) .skillset-heading { justify-content:space-between; }
   #bulkSkillsDialog .skillset-frame:not(.is-collapsed) .skillset-heading strong { flex:0 0 auto; }
   #bulkSkillsDialog .skillset-heading .skillset-search {
     flex:0 1 209px; height:26px; min-height:26px; max-height:26px;
@@ -11063,6 +11064,7 @@
     margin:0; padding:3px 6px; border-radius:5px;
   }
   #bulkSkillsDialog .skillset-heading .btn { margin-left:auto; }
+  #bulkSkillsDialog .skillset-frame:not(.is-collapsed) .skillset-heading .btn { margin-left:0; }
   /* Preserve the existing iOS no-auto-zoom convention while editing. */
   #bulkSkillsDialog .skillset-heading .skillset-search:focus { font-size:16px; }
   #bulkSkillsDialog .skillset-controls { display:none; }
@@ -11359,7 +11361,7 @@
 </div>
 </section>
 </main>
-<div class="footer-note no-print">Character Sheet v820</div>
+<div class="footer-note no-print">Character Sheet v821</div>
 </div>
 <input accept="application/json,.json" hidden="" id="importFile" type="file"/>
 <input accept="image/*" hidden="" id="portraitFile" type="file"/>
@@ -25791,7 +25793,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
   const skillsetNormal = name => normalizeSkillSearchText(name).replace(/\s+/g,' ');
   const skillsetNames = SKILLSET_MATRIX.names.map(skillsetNormal);
   const skillsetAvailable = new Set(SKILL_SUGGESTIONS.filter(item => !BULK_REQUIRED_CHILD_PARENTS.has(item.name) && !isGenericOtherBulkSkill(item.name)).map(item => skillsetNormal(item.name)));
-  const skillsetGeneralists = ['Common','Jack of All Trades','Trivia Buff','Eccentric Interests'];
+  const skillsetGeneralists = ['Common','Eccentric Interests','Jack of All Trades','Trivia Buff'];
   const skillsetOrder = [...skillsetGeneralists,...Object.keys(SKILLSET_MATRIX.sets).filter(n => !skillsetGeneralists.includes(n)).sort((a,b)=>a.localeCompare(b))];
   const skillsetMappings = new Map(skillsetOrder.map(name => [name,new Set(SKILLSET_MATRIX.sets[name].map(i=>skillsetNames[i]).filter(n=>skillsetAvailable.has(n)))]));
   let skillsetUnion = new Set();
