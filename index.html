@@ -10989,6 +10989,7 @@
 #bulkSkillsDialog .skillset-option:hover { background:var(--panel-2); }
 #bulkSkillsDialog .skillset-option[aria-pressed=true] { background:var(--panel-2); border-color:var(--line); font-weight:700; }
 #bulkSkillsDialog .skillset-option .skillset-mark { width:14px; height:14px; flex:0 0 14px; display:grid; place-items:center; border:1px solid var(--muted); border-radius:3px; font-size:11px; }
+#bulkSkillsDialog .skillset-option .skillset-mark svg { display:block; width:12px; height:12px; }
 #bulkSkillsDialog .skillset-option[aria-pressed=true] .skillset-mark { background:var(--text); color:var(--panel); }
 #bulkSkillsDialog .skillset-option .skillset-label { flex:1; }
 #bulkSkillsDialog .skillset-option .skillset-number { color:var(--muted); font-size:10px; }
@@ -11071,6 +11072,7 @@
   #bulkSkillsDialog .skillset-options { max-height:none; min-height:0; padding:0 4px 3px; }
   #bulkSkillsDialog .skillset-option { min-height:26px; padding:3px 6px; gap:5px; font-size:10px; line-height:1.25; }
   #bulkSkillsDialog .skillset-option .skillset-mark { width:12px; height:12px; flex-basis:12px; font-size:9px; }
+  #bulkSkillsDialog .skillset-option .skillset-mark svg { width:10px; height:10px; }
   #bulkSkillsDialog .skillset-option .skillset-number { font-size:9px; }
   #bulkSkillsDialog .skillset-mobile-chips { flex:0 0 auto; gap:3px; padding:0 10px 2px; }
   #bulkSkillsDialog .skillset-mobile-chips button { min-height:22px; padding:2px 5px; font-size:10px; }
@@ -11361,7 +11363,7 @@
 </div>
 </section>
 </main>
-<div class="footer-note no-print">Character Sheet v822</div>
+<div class="footer-note no-print">Character Sheet v823</div>
 </div>
 <input accept="application/json,.json" hidden="" id="importFile" type="file"/>
 <input accept="image/*" hidden="" id="portraitFile" type="file"/>
@@ -11513,7 +11515,7 @@
 <span class="bulk-selection-count" id="bulkSelectionCount">0 selected</span>
 </div>
 </div>
-<div class="skillset-layout"><aside id="skillsetFrame" class="skillset-frame" aria-label="Skillset filters"><div class="skillset-heading"><strong id="skillsetHeading">Skillsets</strong><button type="button" class="btn small" id="skillsetCollapse" aria-controls="skillsetOptions" aria-expanded="true" aria-label="Collapse Skillsets">‹</button></div><div id="skillsetMobileChips" class="skillset-mobile-chips"></div><input type="search" id="skillsetSearch" class="skillset-search" placeholder="Find Skillset" aria-label="Find Skillset" autocomplete="off"><div class="skillset-controls"><span id="skillsetCount" aria-live="polite">0 selected</span><button type="button" class="btn small" id="skillsetClear">Clear</button></div><div class="skillset-options" id="skillsetOptions"></div></aside><div id="skillsetResizeHandle" class="skillset-resize-handle" role="separator" aria-label="Resize Skillsets and Skills panels" aria-orientation="horizontal" aria-controls="skillsetFrame bulkSkillList" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" tabindex="0"></div><div class="bulk-skill-list" id="bulkSkillList"></div></div>
+<div class="skillset-layout"><aside id="skillsetFrame" class="skillset-frame" aria-label="Skillset filters"><div class="skillset-heading"><strong id="skillsetHeading">Skillsets</strong><button type="button" class="btn small" id="skillsetCollapse" aria-controls="skillsetOptions" aria-expanded="true" aria-label="Collapse Skillsets">›</button></div><div id="skillsetMobileChips" class="skillset-mobile-chips"></div><input type="search" id="skillsetSearch" class="skillset-search" placeholder="Find Skillset" aria-label="Find Skillset" autocomplete="off"><div class="skillset-controls"><span id="skillsetCount" aria-live="polite">0 selected</span><button type="button" class="btn small" id="skillsetClear">Clear</button></div><div class="skillset-options" id="skillsetOptions"></div></aside><div id="skillsetResizeHandle" class="skillset-resize-handle" role="separator" aria-label="Resize Skillsets and Skills panels" aria-orientation="horizontal" aria-controls="skillsetFrame bulkSkillList" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" tabindex="0"></div><div class="bulk-skill-list" id="bulkSkillList"></div></div>
 <div class="dialog-actions bulk-actions">
 <button class="btn" id="bulkClearSelection" type="button" aria-label="Clear selected skills and skillset filters">Clear all</button>
 <button class="btn" id="bulkCancel" type="button">Cancel</button>
@@ -25820,7 +25822,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
     } else if (!narrow && search.parentElement !== frame) {
       document.getElementById('skillsetMobileChips').after(search);
     }
-    button.textContent = narrow ? (skillsetCollapsed?'＋':'−') : (skillsetCollapsed?'›':'‹');
+    button.textContent = narrow ? (skillsetCollapsed?'＋':'−') : (skillsetCollapsed?'‹':'›');
     button.setAttribute('aria-expanded',String(!skillsetCollapsed));
     button.setAttribute('aria-label', (skillsetCollapsed?'Expand':'Collapse')+' Skillsets ('+skillsetActive.size+' active)');
     document.getElementById('skillsetHeading').textContent = skillsetCollapsed&&!narrow ? ('Filters '+skillsetActive.size) : ('Skillsets'+(skillsetActive.size?' ('+skillsetActive.size+')':''));
@@ -25837,7 +25839,7 @@ const GEAR_CATALOG = [{"id":"gc0819","name":"Piercing Forceps","category":"Arts,
       b.setAttribute('aria-pressed', String(skillsetActive.has(name)));
       if(chip) { b.textContent=name+' ×'; b.setAttribute('aria-label','Remove '+name+' filter'); }
       else {
-        const mark=document.createElement('span');mark.className='skillset-mark';mark.textContent=skillsetActive.has(name)?'✓':'';mark.setAttribute('aria-hidden','true');
+        const mark=document.createElement('span');mark.className='skillset-mark';mark.innerHTML=skillsetActive.has(name)?'<svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 6.25 L5 8.75 L9.5 3.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';mark.setAttribute('aria-hidden','true');
         const label=document.createElement('span');label.className='skillset-label';label.textContent=name;
         const count=document.createElement('span');count.className='skillset-number';count.textContent=skillsetMappings.get(name).size;
         b.append(mark,label,count);
